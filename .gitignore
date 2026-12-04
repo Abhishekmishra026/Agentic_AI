@@ -1,0 +1,17 @@
+# Python environments and generated files
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.deepeval/
+qa-runs/
+
+# Local claim report databases
+*.db
+*.db-journal
+*.db-wal
+*.db-shm

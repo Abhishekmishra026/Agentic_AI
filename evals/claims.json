@@ -1,0 +1,192 @@
+[
+  {
+    "id": "orthopedic-valid",
+    "document": "claim_id: orthopedic-valid\npolicy_id: DEMO-001\nincident_date: 2026-09-10\namount_inr: 25000\ndescription: Follow-up for a wrist fracture.",
+    "expected": {
+      "claim_id": "orthopedic-valid",
+      "policy_id": "DEMO-001",
+      "incident_date": "2026-09-10",
+      "amount_inr": 25000,
+      "review_queue": "orthopedic",
+      "status": "checks_passed",
+      "issues": [],
+      "evidence_lines": {
+        "claim_id": 1,
+        "policy_id": 2,
+        "incident_date": 3,
+        "amount_inr": 4,
+        "description": 5
+      }
+    }
+  },
+  {
+    "id": "psychological-over-limit",
+    "document": "claim_id: psychological-over-limit\npolicy_id: DEMO-001\nincident_date: 2026-04-22\namount_inr: 50001\ndescription: Consultation for anxiety.",
+    "expected": {
+      "claim_id": "psychological-over-limit",
+      "policy_id": "DEMO-001",
+      "incident_date": "2026-04-22",
+      "amount_inr": 50001,
+      "review_queue": "psychological",
+      "status": "needs_review",
+      "issues": [
+        "LIMIT_EXCEEDED"
+      ],
+      "evidence_lines": {
+        "claim_id": 1,
+        "policy_id": 2,
+        "incident_date": 3,
+        "amount_inr": 4,
+        "description": 5
+      }
+    }
+  },
+  {
+    "id": "general-on-expiry",
+    "document": "claim_id: general-on-expiry\npolicy_id: DEMO-001\nincident_date: 2026-12-31\namount_inr: 50000\ndescription: General medical consultation.",
+    "expected": {
+      "claim_id": "general-on-expiry",
+      "policy_id": "DEMO-001",
+      "incident_date": "2026-12-31",
+      "amount_inr": 50000,
+      "review_queue": "general",
+      "status": "checks_passed",
+      "issues": [],
+      "evidence_lines": {
+        "claim_id": 1,
+        "policy_id": 2,
+        "incident_date": 3,
+        "amount_inr": 4,
+        "description": 5
+      }
+    }
+  },
+  {
+    "id": "outside-period",
+    "document": "claim_id: outside-period\npolicy_id: DEMO-001\nincident_date: 2025-12-31\namount_inr: 1200\ndescription: Follow-up after a sprain.",
+    "expected": {
+      "claim_id": "outside-period",
+      "policy_id": "DEMO-001",
+      "incident_date": "2025-12-31",
+      "amount_inr": 1200,
+      "review_queue": "orthopedic",
+      "status": "needs_review",
+      "issues": [
+        "OUTSIDE_POLICY_PERIOD"
+      ],
+      "evidence_lines": {
+        "claim_id": 1,
+        "policy_id": 2,
+        "incident_date": 3,
+        "amount_inr": 4,
+        "description": 5
+      }
+    }
+  },
+  {
+    "id": "unknown-policy",
+    "document": "claim_id: unknown-policy\npolicy_id: DEMO-999\nincident_date: 2026-01-01\namount_inr: 900\ndescription: General follow-up.",
+    "expected": {
+      "claim_id": "unknown-policy",
+      "policy_id": "DEMO-999",
+      "incident_date": "2026-01-01",
+      "amount_inr": 900,
+      "review_queue": "general",
+      "status": "needs_review",
+      "issues": [
+        "UNKNOWN_POLICY"
+      ],
+      "evidence_lines": {
+        "claim_id": 1,
+        "policy_id": 2,
+        "incident_date": 3,
+        "amount_inr": 4,
+        "description": 5
+      }
+    }
+  },
+  {
+    "id": "multiple-policy-violations",
+    "document": "claim_id: multiple-policy-violations\npolicy_id: DEMO-001\nincident_date: 2027-01-01\namount_inr: 60000\ndescription: Follow-up for anxiety.",
+    "expected": {
+      "claim_id": "multiple-policy-violations",
+      "policy_id": "DEMO-001",
+      "incident_date": "2027-01-01",
+      "amount_inr": 60000,
+      "review_queue": "psychological",
+      "status": "needs_review",
+      "issues": [
+        "OUTSIDE_POLICY_PERIOD",
+        "LIMIT_EXCEEDED"
+      ],
+      "evidence_lines": {
+        "claim_id": 1,
+        "policy_id": 2,
+        "incident_date": 3,
+        "amount_inr": 4,
+        "description": 5
+      }
+    }
+  },
+  {
+    "id": "reordered-with-header",
+    "document": "Fictional intake form\ndescription: Routine checkup.\n\nincident_date: 2026-01-01\nclaim_id: reordered-with-header\namount_inr: 700\npolicy_id: DEMO-001",
+    "expected": {
+      "claim_id": "reordered-with-header",
+      "policy_id": "DEMO-001",
+      "incident_date": "2026-01-01",
+      "amount_inr": 700,
+      "review_queue": "general",
+      "status": "checks_passed",
+      "issues": [],
+      "evidence_lines": {
+        "claim_id": 5,
+        "policy_id": 7,
+        "incident_date": 4,
+        "amount_inr": 6,
+        "description": 2
+      }
+    }
+  },
+  {
+    "id": "semantic-orthopedic",
+    "document": "claim_id: semantic-orthopedic\npolicy_id: DEMO-001\nincident_date: 2026-08-01\namount_inr: 3100\ndescription: X-ray confirmed a broken wrist. The patient needed a cast.",
+    "expected": {
+      "claim_id": "semantic-orthopedic",
+      "policy_id": "DEMO-001",
+      "incident_date": "2026-08-01",
+      "amount_inr": 3100,
+      "review_queue": "orthopedic",
+      "status": "checks_passed",
+      "issues": [],
+      "evidence_lines": {
+        "claim_id": 1,
+        "policy_id": 2,
+        "incident_date": 3,
+        "amount_inr": 4,
+        "description": 5
+      }
+    }
+  },
+  {
+    "id": "missing-description",
+    "document": "claim_id: orthopedic-valid\npolicy_id: DEMO-001\nincident_date: 2026-09-10\namount_inr: 25000",
+    "expected": {
+      "input_error": "Missing fields: description"
+    }
+  },
+  {
+    "id": "duplicate-amount",
+    "document": "claim_id: orthopedic-valid\npolicy_id: DEMO-001\nincident_date: 2026-09-10\namount_inr: 25000\ndescription: Follow-up for a wrist fracture.\namount_inr: 100",
+    "expected": {
+      "input_error": "Duplicate field: amount_inr"
+    }
+  },
+  {
+    "id": "invalid-amount",
+    "document": "claim_id: orthopedic-valid\npolicy_id: DEMO-001\nincident_date: 2026-09-10\namount_inr: -50\ndescription: Follow-up for a wrist fracture.",
+    "expected": {
+      "input_error": "amount_inr must be positive"
+    }
+  }
+]

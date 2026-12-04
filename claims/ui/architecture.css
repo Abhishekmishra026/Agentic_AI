@@ -1,0 +1,20 @@
+nav { margin-bottom: 20px; }
+.architecture { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.stack { background: #f9fcfc; }
+.quality { background: #f8faff; }
+.flow { list-style: none; margin: 0; padding: 0; }
+.flow li { position: relative; padding: 12px 16px; background: white; border: 1px solid #b6d2cb; border-radius: 8px; }
+.quality .flow li { border-color: #bccbe6; }
+.flow li + li { margin-top: 22px; }
+.flow li + li::before { position: absolute; content: ""; width: 2px; height: 21px; background: #698289; bottom: 100%; left: 26px; }
+.flow span { display: block; color: #465e6a; }
+.branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.branches div { background: #edf5f4; border-radius: 6px; padding: 8px; }
+.tracker { margin-top: 20px; }
+.tracker p { margin: 0 0 10px; }
+progress { width: 100%; accent-color: #176455; }
+.phase { border-bottom: 1px solid #d5e1e2; padding: 12px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.phase:last-child { border-bottom: 0; }
+.phase small { display: block; color: #465e6a; }
+select { font: inherit; padding: 6px; background: white; color: inherit; border: 1px solid #82999f; border-radius: 6px; }
+@media (max-width: 720px) { .architecture { grid-template-columns: 1fr; } }

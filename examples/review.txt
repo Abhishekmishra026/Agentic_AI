@@ -1,0 +1,5 @@
+claim_id: CLAIM-102
+policy_id: DEMO-001
+incident_date: 2027-01-10
+amount_inr: 60000
+description: Follow-up visit for anxiety.

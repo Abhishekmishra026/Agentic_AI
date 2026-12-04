@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Architecture and phases | Claims QA</title>
+  <link rel="stylesheet" href="/ui/style.css">
+  <link rel="stylesheet" href="/ui/architecture.css">
+  <script src="/ui/architecture.js" defer></script>
+</head>
+<body>
+  <main>
+    <nav aria-label="Project"><a href="/">Claim review</a></nav>
+    <header><h1>Claims QA architecture</h1><p>Follow a claim through the system and track the phases you verify.</p></header>
+    <div class="architecture">
+      <section class="stack" aria-labelledby="runtime">
+        <h2 id="runtime">Claim processing</h2>
+        <ol class="flow">
+          <li><strong>Claim intake</strong><span>Browser UI or JSON request to POST /claims</span></li>
+          <li><strong>Python orchestrator</strong><span>Extract fields and hand off the structured claim</span></li>
+          <li><strong>Parallel assessment</strong><div class="branches"><div>Classification<br><small>Keyword or local Ollama</small></div><div>Policy validation<br><small>Dates and amount limits</small></div></div></li>
+          <li><strong>Reporting</strong><span>Combine both results into one JSON report</span></li>
+          <li><strong>SQLite persistence</strong><span>Save the report and retrieve it by ID</span></li>
+        </ol>
+      </section>
+      <section class="stack quality" aria-labelledby="quality">
+        <h2 id="quality">Evaluation and release</h2>
+        <ol class="flow">
+          <li><strong>Ground-truth dataset</strong><span>11 fictional claims with expected outputs</span></li>
+          <li><strong>Eval runner</strong><span>Call the same orchestrator and compare actual outputs with expected values</span></li>
+          <li><strong>Jenkins checks</strong><span>PyTest, API tests, Bandit and SonarQube</span></li>
+          <li><strong>Release decision</strong><span>Publish a ZIP for the tested commit when the configured gates pass</span></li>
+        </ol>
+      </section>
+    </div>
+    <section class="tracker" aria-labelledby="phases">
+      <h2 id="phases">Phase tracker</h2>
+      <p>Project status reflects the current implementation. Set your own verification status as you work through each phase.</p>
+      <p id="progress-label" role="status">0 of 10 implemented phases verified by you</p>
+      <progress id="progress" max="10" value="0" aria-labelledby="progress-label"></progress>
+      <div id="phase-list"></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claim review | Claims QA</title>
+  <link rel="stylesheet" href="/ui/style.css">
+  <script src="/ui/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <nav aria-label="Project"><a href="/architecture">Architecture and phases</a></nav>
+    <header><h1>Claim review</h1><p>Run a fictional claim through the multi-agent workflow.</p></header>
+    <div class="workspace">
+      <section>
+        <h2>Claim input</h2>
+        <form id="claim-form">
+          <label for="document">Claim document</label>
+          <textarea id="document" rows="9" required spellcheck="false"></textarea>
+          <div class="actions">
+            <button type="submit">Run claim</button>
+            <button type="button" id="sample">Load sample</button>
+          </div>
+        </form>
+        <p id="error" role="alert" hidden></p>
+      </section>
+      <section aria-labelledby="result-heading">
+        <h2 id="result-heading">Review result</h2>
+        <p id="status" role="status">Submit a claim to see its result.</p>
+        <dl id="details" hidden>
+          <dt>Claim ID</dt><dd id="claim-id"></dd>
+          <dt>Review queue</dt><dd id="queue"></dd>
+          <dt>Policy issues</dt><dd id="issues"></dd>
+          <dt>Report</dt><dd><a id="report">Open JSON report</a></dd>
+        </dl>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
